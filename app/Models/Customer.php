@@ -54,8 +54,14 @@ class Customer extends Model{
     }
 
     public static function listComboCustomer($name) : array|false{
-        $sql = "SELECT id, code, name, address, phone, is_default FROM " . static::$table . " WHERE name LIKE ? OR phone LIKE ?";
-        $params = ["%$name%", "%$name%"];
+        $name = trim($name);
+        $sql = "
+            SELECT id, code, name, address, phone, is_default
+            FROM " . static::$table . "
+            WHERE CONCAT(' ', TRIM(name), ' ') LIKE ? OR phone LIKE ? OR code LIKE ?
+        ";
+        $params = ["% {$name} %", "%{$name}%", "%{$name}%"];
+
         return self::dynamicQuery($sql, $params);
     }
 
