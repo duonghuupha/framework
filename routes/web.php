@@ -73,9 +73,11 @@ $router->get('/customer/{id}/debt', 'CustomerController@debt');
 $router->get('/manufacturer/{id}/debt', 'ManufacturerController@debt');
 $router->get('/services/data_list', 'ServicesController@data_list');
 $router->get('/customer/{id}/debtDetail', 'CustomerController@debtDetail');
+$router->get('/dashboard', 'DashboardController@index');
 /**Các API báo cáo*/
 $router->get('/reportsellers', 'ReportsellersController@index');
 $router->get('/reportsellers/byDate/{dateInput}', 'ReportsellersController@byDate');
+$router->get('/reportreceipts', 'ReportReceiptsController@index');
 // Route test nhanh
 $router->setNotFound(function() {
     echo json_encode(['error' => 'API route not found']);
