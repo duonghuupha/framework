@@ -77,6 +77,7 @@ $router->get('/dashboard', 'DashboardController@index');
 /**Các API báo cáo*/
 $router->get('/reportsellers', 'ReportsellersController@index');
 $router->get('/reportsellers/byDate/{dateInput}', 'ReportsellersController@byDate');
+$router->get('/reportreceipts', 'ReportReceiptsController@index');
 // Route test nhanh
 $router->setNotFound(function() {
     echo json_encode(['error' => 'API route not found']);
